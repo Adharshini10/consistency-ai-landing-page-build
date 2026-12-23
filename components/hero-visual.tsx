@@ -11,7 +11,6 @@ import {
 } from 'motion/react'
 import { Spotlight, useTilt } from '@/components/fx'
 import { CalendarDays, Code2, GitBranch } from 'lucide-react'
-import { DayGrid } from '@/components/day-grid'
 import { ease } from '@/components/reveal'
 import { cn } from '@/lib/utils'
 
@@ -150,14 +149,6 @@ export function HeroVisual() {
             transition={{ duration: 1.1, repeat: Infinity }}
           />
         </div>
-      </div>
-
-      <div className="rounded-2xl border border-border bg-card/90 p-4 shadow-xl shadow-primary/10 backdrop-blur md:mr-16">
-        <div className="mb-3 flex items-center justify-between">
-          <p className="text-sm font-semibold text-foreground">Phase 01 · 84 days</p>
-          <p className="font-mono text-xs text-muted-foreground">12 weeks × 7 days</p>
-        </div>
-        <DayGrid label="A grid of 84 days representing the 12-week Python phase" filledDays={84} />
       </div>
 
       <ul className="flex flex-wrap gap-2 md:contents">
