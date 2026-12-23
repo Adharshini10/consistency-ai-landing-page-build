@@ -3,6 +3,7 @@
 import { motion } from 'motion/react'
 import { Code2, MessagesSquare, Brain } from 'lucide-react'
 import { SectionHeading, fadeUp, stagger } from '@/components/reveal'
+import { Spotlight, useTilt } from '@/components/fx'
 import { cn } from '@/lib/utils'
 
 type Day = {
@@ -59,20 +60,36 @@ export function Schedule() {
         variants={stagger}
         className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7"
       >
-        {days.map((day) => {
-          const s = styles[day.kind]
-          return (
-            <motion.li
-              key={day.name}
-              variants={fadeUp}
-              whileHover={{ y: -6 }}
-              className={cn(
-                'flex flex-row items-center gap-4 rounded-2xl border p-4 transition-shadow sm:flex-col sm:items-start sm:justify-between sm:gap-8 sm:p-5 lg:min-h-56',
-                s.card,
-                day.kind !== 'learn' && 'md:col-span-2 lg:col-span-1',
-              )}
-            >
-              <div className="flex items-center gap-3 sm:w-full sm:justify-between">
+        {days.map((day) => (
+          <DayCard key={day.name} day={day} />
+        ))}
+      </motion.ol>
+    </section>
+  )
+}
+
+function DayCard({ day }: { day: Day }) {
+  const s = styles[day.kind]
+  const { rotateX, rotateY, glowX, glowY, handlers } = useTilt(12)
+  return (
+    <motion.li
+      variants={fadeUp}
+      whileHover={{ y: -8, scale: 1.02 }}
+      {...handlers}
+      style={{ rotateX, rotateY, transformPerspective: 800 }}
+      className={cn(
+        'group relative flex flex-row items-center gap-4 overflow-hidden rounded-2xl border p-4 transition-shadow hover:shadow-2xl hover:shadow-primary/20 sm:flex-col sm:items-start sm:justify-between sm:gap-8 sm:p-5 lg:min-h-56',
+        s.card,
+        day.kind !== 'learn' && 'md:col-span-2 lg:col-span-1',
+      )}
+    >
+      <Spotlight
+        x={glowX}
+        y={glowY}
+        color={day.kind === 'learn' ? 'var(--primary)' : 'var(--accent)'}
+        size={180}
+      />
+              <div className="relative flex items-center gap-3 sm:w-full sm:justify-between">
                 <span className="font-mono text-sm font-semibold uppercase tracking-wider">
                   {day.short}
                 </span>
@@ -80,14 +97,10 @@ export function Schedule() {
                   <s.Icon className="size-4" aria-hidden />
                 </span>
               </div>
-              <div className="flex flex-col gap-1">
-                <h3 className="font-semibold leading-snug">{day.name}</h3>
-                <p className={cn('text-sm leading-relaxed', s.sub)}>{day.activity}</p>
-              </div>
-            </motion.li>
-          )
-        })}
-      </motion.ol>
-    </section>
+      <div className="relative flex flex-col gap-1">
+        <h3 className="font-semibold leading-snug">{day.name}</h3>
+        <p className={cn('text-sm leading-relaxed', s.sub)}>{day.activity}</p>
+      </div>
+    </motion.li>
   )
 }

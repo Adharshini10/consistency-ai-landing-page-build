@@ -2,6 +2,7 @@
 
 import { motion } from 'motion/react'
 import { SectionHeading, fadeUp, stagger } from '@/components/reveal'
+import { ScrollRevealText } from '@/components/fx'
 
 const principles = [
   'Learn something new every day.',
@@ -32,9 +33,14 @@ export function Philosophy() {
             transition={{ duration: 0.7, delay: 0.15 }}
             className="flex flex-col gap-6 border-l-2 border-accent pl-6"
           >
-            <blockquote className="text-balance text-2xl font-medium leading-snug text-ink-foreground sm:text-3xl">
-              {'“Progress is not built in one day. '}
-              <span className="text-accent">{'It is built every day.”'}</span>
+            <blockquote>
+              <ScrollRevealText
+                className="text-balance text-2xl font-medium leading-snug text-ink-foreground sm:text-3xl"
+                segments={[
+                  { text: '“Progress is not built in one day.' },
+                  { text: 'It is built every day.”', className: 'text-accent' },
+                ]}
+              />
             </blockquote>
             <div className="flex gap-1.5" aria-hidden>
               {Array.from({ length: 7 }, (_, i) => (

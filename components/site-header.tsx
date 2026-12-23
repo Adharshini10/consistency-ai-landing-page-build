@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { Logo } from '@/components/logo'
 import { navLinks } from '@/lib/nav'
+import { ScrollProgress } from '@/components/fx'
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
@@ -16,6 +17,7 @@ export function SiteHeader() {
       transition={{ duration: 0.5 }}
       className="sticky top-0 z-50 border-b border-border/60 bg-background/75 backdrop-blur-xl"
     >
+      <ScrollProgress />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <a
           href="#top"
