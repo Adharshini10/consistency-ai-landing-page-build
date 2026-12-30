@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react'
 import { Code2, MessagesSquare, Brain } from 'lucide-react'
-import { SectionHeading, fadeUp, stagger } from '@/components/reveal'
+import { Reveal, SectionHeading, fadeUp, stagger } from '@/components/reveal'
 import { Spotlight, useTilt } from '@/components/fx'
 import { cn } from '@/lib/utils'
 
@@ -48,9 +48,9 @@ export function Schedule() {
   return (
     <section id="schedule" className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
       <SectionHeading
-        eyebrow="Weekly schedule"
-        title="Your Week. Your Progress."
-        description="Five days of learning and coding, one day for interview preparation and one for aptitude — every week."
+        eyebrow="03 — The habit"
+        title="Consistency becomes a habit."
+        description="Progress doesn't happen in one long study session. It grows through small efforts repeated every day — which is why your week is built around a routine you can keep."
       />
 
       <motion.ol
@@ -64,6 +64,13 @@ export function Schedule() {
           <DayCard key={day.name} day={day} />
         ))}
       </motion.ol>
+
+      <Reveal className="mt-10 flex flex-col items-center gap-3 text-center">
+        <p className="max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          Five days to learn and build. One day to prepare for interviews. One day to sharpen
+          aptitude. Then the week begins again — and that repetition is where progress comes from.
+        </p>
+      </Reveal>
     </section>
   )
 }

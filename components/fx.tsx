@@ -12,7 +12,7 @@ import {
   type MotionValue,
 } from 'motion/react'
 import { cn } from '@/lib/utils'
-import { ease } from '@/components/reveal'
+import { ease, Reveal } from '@/components/reveal'
 
 const spring = { stiffness: 220, damping: 18, mass: 0.4 }
 
@@ -191,6 +191,60 @@ export function ScrollRevealText({
         ))}
       </span>
     </p>
+  )
+}
+
+export function Bridge({
+  label,
+  segments,
+  tone = 'light',
+}: {
+  label: string
+  segments: { text: string; className?: string }[]
+  tone?: 'light' | 'dark'
+}) {
+  return (
+    <section
+      aria-label={label}
+      className={cn('relative', tone === 'dark' && 'bg-ink')}
+    >
+      <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-4 py-14 text-center sm:px-6 lg:py-20">
+        <Reveal className="flex w-full items-center justify-center gap-4">
+          <motion.span
+            aria-hidden
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.9, ease }}
+            className="h-px w-16 origin-right bg-border sm:w-28"
+          />
+          <span
+            className={cn(
+              'flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.2em]',
+              tone === 'light' ? 'text-primary' : 'text-accent',
+            )}
+          >
+            <span className="size-1.5 rotate-45 rounded-[2px] bg-accent" aria-hidden />
+            {label}
+          </span>
+          <motion.span
+            aria-hidden
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.9, ease }}
+            className="h-px w-16 origin-left bg-border sm:w-28"
+          />
+        </Reveal>
+        <ScrollRevealText
+          segments={segments}
+          className={cn(
+            'text-balance text-2xl font-medium leading-snug sm:text-3xl lg:text-4xl',
+            tone === 'light' ? 'text-foreground' : 'text-ink-foreground',
+          )}
+        />
+      </div>
+    </section>
   )
 }
 

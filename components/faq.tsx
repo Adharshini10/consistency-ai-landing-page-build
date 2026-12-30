@@ -40,9 +40,9 @@ export function Faq() {
     <section id="faq" className="bg-card py-20 lg:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
         <SectionHeading
-          eyebrow="FAQ"
-          title="Frequently Asked Questions"
-          description="Everything you need to know about the program structure."
+          eyebrow="06 — Before you begin"
+          title="A few things to know before you take the first step."
+          description="Straight answers about the program structure, the weekly routine, and how to join."
         />
 
         <motion.ul

@@ -7,6 +7,7 @@ import { Philosophy } from '@/components/philosophy'
 import { Registration } from '@/components/registration'
 import { Faq } from '@/components/faq'
 import { SiteFooter } from '@/components/site-footer'
+import { Bridge } from '@/components/fx'
 
 export default function Page() {
   return (
@@ -20,6 +21,16 @@ export default function Page() {
       <SiteHeader />
       <main id="main" className="overflow-x-clip">
         <Hero />
+        <Bridge
+          label="The idea"
+          segments={[
+            { text: 'Every developer starts somewhere.' },
+            {
+              text: 'The difference is not how quickly you begin, but how consistently you keep going.',
+              className: 'text-primary',
+            },
+          ]}
+        />
         <About />
         <Roadmap />
         <Schedule />
