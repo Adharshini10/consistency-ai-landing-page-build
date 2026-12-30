@@ -92,9 +92,9 @@ export function Registration() {
       <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div className="flex flex-col gap-8">
           <SectionHeading
-            eyebrow="Registration"
-            title="Start Your Coding Journey Today."
-            description="Begin with Python fundamentals in Week 1 and build toward DSA from Week 13 — one consistent day at a time."
+            eyebrow="05 — The first step"
+            title="Your journey starts with one decision."
+            description="Take the first step towards structured learning, daily practice, and continuous improvement."
           />
           <Reveal className="hidden flex-col gap-3 lg:flex">
             {['12 weeks of structured Python', 'Daily coding practice', 'DSA from Week 13'].map(

@@ -79,13 +79,17 @@ export function Hero() {
             />
           </h1>
 
-          <motion.p
-            variants={item}
-            className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
-          >
-            Master Python, strengthen your problem-solving skills, and move into DSA through a
-            structured 12-week learning journey.
-          </motion.p>
+          <motion.div variants={item} className="flex max-w-xl flex-col gap-3">
+            <p className="text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Learning to code can feel like a maze of tutorials with no clear way out. You
+              don&apos;t need another random tutorial — you need a clear path, consistent practice,
+              and the discipline to keep moving.
+            </p>
+            <p className="text-pretty text-sm leading-relaxed text-muted-foreground/80 sm:text-base">
+              A structured 12-week journey from Python fundamentals into DSA, built one consistent
+              day at a time.
+            </p>
+          </motion.div>
 
           <motion.div variants={item} className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Magnetic className="w-full sm:w-auto">

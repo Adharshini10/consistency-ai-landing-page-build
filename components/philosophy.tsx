@@ -1,15 +1,18 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { SectionHeading, fadeUp, stagger } from '@/components/reveal'
+import { Reveal, SectionHeading, fadeUp, stagger } from '@/components/reveal'
 import { ScrollRevealText } from '@/components/fx'
 
 const principles = [
-  'Learn something new every day.',
-  'Practice consistently.',
-  'Strengthen programming fundamentals.',
-  'Improve problem-solving skills.',
-  'Prepare for technical interviews.',
+  { title: 'Start small.', note: 'A single lesson a day is enough to begin.' },
+  { title: 'Practice regularly.', note: 'Writing code is how concepts become skills.' },
+  { title: 'Learn from mistakes.', note: 'Every error is feedback pointing to the next step.' },
+  { title: 'Improve through repetition.', note: 'Revisiting problems makes the thinking sharper.' },
+  {
+    title: 'Stay consistent when progress feels slow.',
+    note: 'Growth is often quiet before it becomes visible.',
+  },
 ]
 
 export function Philosophy() {
@@ -22,10 +25,16 @@ export function Philosophy() {
       <div className="relative mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col gap-10">
           <SectionHeading
-            eyebrow="Consistency philosophy"
+            eyebrow="04 — The mindset"
             title="The approach is simple. The habit is everything."
             tone="dark"
           />
+          <Reveal>
+            <p className="max-w-md text-pretty leading-relaxed text-ink-foreground/70">
+              Discipline isn&apos;t a burst of motivation. It&apos;s the quiet decision to show up
+              again tomorrow — especially on the days when progress feels slow.
+            </p>
+          </Reveal>
           <motion.figure
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -66,7 +75,7 @@ export function Philosophy() {
         >
           {principles.map((p) => (
             <motion.li
-              key={p}
+              key={p.title}
               variants={fadeUp}
               className="group flex items-baseline gap-5 border-b border-ink-foreground/10 py-6 first:pt-0 lg:first:pt-6"
             >
@@ -74,9 +83,14 @@ export function Philosophy() {
                 aria-hidden
                 className="size-2.5 shrink-0 translate-y-[-2px] rounded-[3px] bg-accent transition-transform duration-300 group-hover:rotate-45"
               />
-              <span className="text-xl font-medium text-ink-foreground transition-transform duration-300 group-hover:translate-x-2 sm:text-2xl">
-                {p}
-              </span>
+              <div className="flex flex-col gap-1.5 transition-transform duration-300 group-hover:translate-x-2">
+                <span className="text-xl font-medium text-ink-foreground sm:text-2xl">
+                  {p.title}
+                </span>
+                <span className="text-sm leading-relaxed text-ink-foreground/60 sm:text-base">
+                  {p.note}
+                </span>
+              </div>
             </motion.li>
           ))}
           <motion.li variants={fadeUp} className="pt-6 font-mono text-sm text-ink-foreground/60">

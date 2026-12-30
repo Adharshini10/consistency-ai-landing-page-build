@@ -7,13 +7,54 @@ import { DayGrid } from '@/components/day-grid'
 import { Reveal, SectionHeading, ease } from '@/components/reveal'
 import { cn } from '@/lib/utils'
 
-const pythonWeeks: { weeks: [number, number]; topic: string }[] = [
-  { weeks: [1, 2], topic: 'Python Fundamentals and Syntax' },
-  { weeks: [3, 4], topic: 'Conditional Statements, Loops and Functions' },
-  { weeks: [5, 6], topic: 'Strings, Lists, Tuples and Dictionaries' },
-  { weeks: [7, 8], topic: 'Sets, File Handling and Exception Handling' },
-  { weeks: [9, 10], topic: 'Object-Oriented Programming and Modules' },
-  { weeks: [11, 12], topic: 'Advanced Concepts, Revision and Practice' },
+const pythonWeeks: {
+  weeks: [number, number]
+  stage: string
+  topic: string
+  description: string
+}[] = [
+  {
+    weeks: [1, 2],
+    stage: 'Start with the fundamentals.',
+    topic: 'Python Fundamentals and Syntax',
+    description:
+      'Learn how Python is written — variables, data types and the syntax everything else is built on.',
+  },
+  {
+    weeks: [3, 4],
+    stage: 'Learn to think logically.',
+    topic: 'Conditional Statements, Loops and Functions',
+    description:
+      'Turn ideas into instructions a computer can follow, and break problems into reusable pieces.',
+  },
+  {
+    weeks: [5, 6],
+    stage: 'Work with data and collections.',
+    topic: 'Strings, Lists, Tuples and Dictionaries',
+    description:
+      'Discover how real programs store, group and retrieve the information they work with.',
+  },
+  {
+    weeks: [7, 8],
+    stage: 'Handle more complex situations.',
+    topic: 'Sets, File Handling and Exception Handling',
+    description:
+      'Work with data beyond memory and write programs that stay reliable when things go wrong.',
+  },
+  {
+    weeks: [9, 10],
+    stage: 'Understand structured programming.',
+    topic: 'Object-Oriented Programming and Modules',
+    description:
+      'Learn to organise larger programs into clear, reusable parts using classes and modules.',
+  },
+  {
+    weeks: [11, 12],
+    stage: 'Combine knowledge through revision and practice.',
+    topic: 'Advanced Concepts, Revision and Practice',
+    description:
+      'Bring every concept together with advanced topics, revision and daily coding practice.',
+  },
 ]
 
 function dayRange([start, end]: [number, number]) {
@@ -34,9 +75,9 @@ export function Roadmap() {
     <section id="curriculum" className="relative bg-card py-20 lg:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Learning roadmap"
+          eyebrow="02 — The journey"
           title="Two phases. One steady path."
-          description="Build a complete Python foundation first, then transition into Data Structures & Algorithms and structured problem-solving."
+          description="Clarity replaces confusion when the path is laid out week by week. Each two-week stage builds on the last — no guesswork, no jumping around."
         />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
@@ -87,12 +128,16 @@ export function Roadmap() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-card p-4" aria-live="polite">
+              <div className="min-h-44 rounded-2xl bg-card p-4" aria-live="polite">
                 <p className="font-mono text-xs text-primary">
                   Weeks {current.weeks[0]}–{current.weeks[1]} · {dayRange(current.weeks)}
                 </p>
                 <p className="mt-1 text-lg font-semibold leading-snug text-foreground">
                   {current.topic}
+                </p>
+                <p className="mt-2 text-sm font-medium text-primary">{current.stage}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {current.description}
                 </p>
               </div>
             </Reveal>
@@ -153,6 +198,9 @@ export function Roadmap() {
                       <span className="text-pretty text-lg font-semibold leading-snug text-foreground">
                         {block.topic}
                       </span>
+                      <span className="text-pretty text-sm leading-relaxed text-muted-foreground">
+                        {block.stage}
+                      </span>
                     </button>
                   </motion.li>
                 )
@@ -192,9 +240,13 @@ export function Roadmap() {
               <h3 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
                 Data Structures &amp; Algorithms
               </h3>
-              <p className="text-pretty leading-relaxed text-ink-foreground/75">
-                After completing the Python foundation, learners transition into DSA and structured
-                problem-solving practice — applying everything built over the first 84 days.
+              <p className="text-pretty text-lg font-medium leading-relaxed text-ink-foreground/90 sm:text-xl">
+                You&apos;ve learned the language. You&apos;ve developed the habit. Now it&apos;s
+                time to strengthen the way you think.
+              </p>
+              <p className="text-pretty text-sm leading-relaxed text-ink-foreground/70 sm:text-base">
+                From Week 13, your Python foundation becomes the tool you use to explore data
+                structures, algorithms and structured problem-solving practice.
               </p>
             </div>
             <div className="flex size-28 items-center justify-center rounded-3xl border border-ink-foreground/15 bg-ink-foreground/5 sm:size-32">
